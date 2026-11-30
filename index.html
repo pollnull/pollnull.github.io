@@ -16,6 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.35' stop-color='%23fff' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="extras.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
   @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url(eb-garamond-latin-400-normal.woff2) format("woff2"); }
@@ -164,7 +166,9 @@
   .info .big { font-size: 2.5rem; line-height: 1; }
   .info h2 { margin: 14px 0 6px; font: 400 2.3rem/1.05 var(--serif); color: var(--c); }
   .info .what { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.4; }
-  .info .where { margin: 0 0 20px; font-style: italic; color: var(--ash); }
+  .info .where { margin: 0 0 4px; font-style: italic; color: var(--ash); }
+  .info .live { margin: 0 0 20px; min-height: 1.4em; font-size: .95rem; color: #6f6a62; transition: color .6s; }
+  .info .live.ok { color: var(--c); }
   .info ul { list-style: none; margin: 0 0 22px; padding: 0; border-bottom: 1px solid #1e1e1e; }
   .info li { padding: 9px 0; border-top: 1px solid #1e1e1e; color: #cfc9bc; font-size: 1.02rem; line-height: 1.4; opacity: 0; animation: rise .5s cubic-bezier(.22,1,.36,1) forwards; }
   .info .note { font-size: .93rem; color: var(--ash); margin: 0 0 24px; }
@@ -198,7 +202,7 @@
   <h1>Poll’s Tools</h1>
   <p class="sub">Herramientas que programé porque las necesitaba.</p>
 
-  <svg class="creation" focusable="false" viewBox="239 168 301 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Las manos de La creación de Adán de Miguel Ángel a punto de tocarse: la de Adán ilustrada en blanco y negro y la de Dios hecha con caracteres ASCII">
+  <svg class="creation" data-secret focusable="false" viewBox="239 168 301 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Las manos de La creación de Adán de Miguel Ángel a punto de tocarse: la de Adán ilustrada en blanco y negro y la de Dios hecha con caracteres ASCII">
     <defs>
       <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="392" y1="0" x2="540" y2="0">
         <stop offset="0" stop-color="#fbf6ea"/>
@@ -231,7 +235,7 @@
 
 <footer>
   <p>Las manos vienen de <cite>La creación de Adán</cite>, de Miguel Ángel (c. 1512, Capilla Sixtina): la de Adán en grabado y la de Dios en ASCII.</p>
-  <p><a href="https://github.com/pollnull">github.com/pollnull</a></p>
+  <p><a href="sobre-mi.html">Sobre mí</a>&ensp;&ensp;<a href="https://github.com/pollnull">github.com/pollnull</a></p>
 </footer>
 
 <div class="flash" aria-hidden="true"></div>
@@ -249,6 +253,7 @@
   const spark = document.querySelector('.spark');
   const place = () => { const r = spark.getBoundingClientRect(); root.style.setProperty('--fx', (r.left + r.width / 2) + 'px'); root.style.setProperty('--fy', (r.top + r.height / 2) + 'px'); };
   requestAnimationFrame(() => { place(); root.classList.add('play'); });
+  setTimeout(() => window.PollSound && PollSound.chord(), reduce ? 0 : 2150);
   setTimeout(() => root.classList.add('done'), 5000);
   addEventListener('resize', place);
 
@@ -257,16 +262,35 @@
   const noise = '@#%*+=-:;!?/<>[]{}01';
   const rows = [...document.querySelectorAll('.ascii text')].map((el) => ({ el, base: el.textContent, x: parseFloat(el.getAttribute('x')) }));
   const minX = Math.min(...rows.map((r) => r.x));
+  /* Una vez armada, la mano titila apenas y se desordena donde pasa el cursor o el dedo */
+  const svg = document.querySelector('.creation');
+  const fsz = parseFloat(document.querySelector('.ascii').getAttribute('font-size')) || 4;
+  rows.forEach((r) => { r.y = parseFloat(r.el.getAttribute('y')) - fsz * 0.32; r.cw = parseFloat(r.el.getAttribute('textLength')) / r.base.length; });
+  const ptr = { x: -1e3, y: -1e3, t: 0 };
+  const track = (cx, cy) => {
+    const m = svg.getScreenCTM(); if (!m) return;
+    const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy;
+    const q = pt.matrixTransform(m.inverse()); ptr.x = q.x; ptr.y = q.y; ptr.t = performance.now();
+  };
+  addEventListener('pointermove', (e) => track(e.clientX, e.clientY), { passive: true });
+  addEventListener('pointerdown', (e) => track(e.clientX, e.clientY), { passive: true });
   const shimmer = () => setInterval(() => {
+    const force = Math.max(0, 1 - (performance.now() - ptr.t) / 900), R = 24;
     for (const r of rows) {
+      const near = force > 0 && Math.abs(r.y - ptr.y) < R;
       let out = '';
-      for (const ch of r.base) {
-        const i = ramp.indexOf(ch);
-        out += i > 0 && Math.random() < 0.025 ? ramp[Math.max(1, Math.min(9, i + (Math.random() < .5 ? -2 : 2)))] : ch;
+      for (let i = 0; i < r.base.length; i++) {
+        const ch = r.base[i];
+        if (near) {
+          const d = Math.hypot(r.x + (i + 0.5) * r.cw - ptr.x, (r.y - ptr.y) * 1.2);
+          if (d < R && Math.random() < force * (1 - (d / R) ** 2)) { out += ch === ' ' && Math.random() < 0.7 ? ' ' : noise[(Math.random() * noise.length) | 0]; continue; }
+        }
+        const k = ramp.indexOf(ch);
+        out += k > 0 && Math.random() < 0.012 ? ramp[Math.max(1, Math.min(9, k + (Math.random() < .5 ? -2 : 2)))] : ch;
       }
       r.el.textContent = out;
     }
-  }, 160);
+  }, 55);
   if (!reduce) {
     const t0 = performance.now() + 300, dur = 1900;
     const decode = (now) => {
@@ -292,7 +316,7 @@
     const dense = '@#%&8@#';
     const on = () => list.forEach((s) => { s.el.textContent = [...s.base].map(() => dense[(Math.random() * dense.length) | 0]).join(''); s.el.classList.add('glow'); });
     const off = () => list.forEach((s) => { s.el.textContent = s.base; s.el.classList.remove('glow'); });
-    const cycle = () => { on(); setTimeout(off, 140); setTimeout(on, 260); setTimeout(off, 1300); };
+    const cycle = () => { on(); if (window.PollSound) PollSound.drone(0.5); setTimeout(off, 140); setTimeout(on, 260); setTimeout(off, 1300); };
     setTimeout(() => { cycle(); setInterval(cycle, every); }, first);
   }
 
@@ -319,7 +343,7 @@
   const GH = 'https://github.com/pollnull/';
   const INFO = {
     opensesame: {
-      emoji: '🔒', name: 'OpenSesame',
+      emoji: '🔒', name: 'OpenSesame', repo: 'OpenSesame',
       what: 'Una bóveda para tus archivos, protegida con contraseña.',
       where: 'Funciona en el navegador, Android, Windows y Linux.',
       items: ['Elegís un archivo y una contraseña, y queda encriptado en la bóveda.', 'Usa AES-256-GCM, con la clave derivada por Argon2id.', 'Puede ocultar el nombre del archivo.', 'Muestra fotos, videos y audio sin dejar copias en el disco.', 'Exporta a .sesame para abrirlo en otro dispositivo.', 'No pide cuentas ni internet: todo pasa en tu dispositivo.'],
@@ -327,7 +351,7 @@
       pri: ['Probar en el navegador', 'opensesame.html'], sec: ['Descargar las apps', GH + 'OpenSesame/releases/latest'], code: GH + 'OpenSesame'
     },
     micutre: {
-      emoji: '🎤', name: 'Micutre',
+      emoji: '🎤', name: 'Micutre', repo: 'Micutre',
       what: 'Tu celular como micrófono para un parlante Bluetooth.',
       where: 'Funciona en Android.',
       items: ['Hablás al celular y se escucha al instante en el parlante.', 'Tiene efectos de voz: más aguda, más grave, eco y robot.', 'Acepta presets de efectos propios en JSON.', 'Trae un soundboard para tus audios: MP3, WAV, M4A, OGG, Opus y FLAC.', 'Está en español, inglés y chino simplificado.'],
@@ -335,7 +359,7 @@
       pri: ['Descargar el APK', GH + 'Micutre/releases/latest'], code: GH + 'Micutre'
     },
     nodeassistant: {
-      emoji: '🤖', name: 'NodeAssistant',
+      emoji: '🤖', name: 'NodeAssistant', repo: 'NodeAssistant',
       what: 'Un asistente de voz: apretás Ctrl + Alt + N, le hablás y te contesta.',
       where: 'Funciona en Windows.',
       items: ['Abre apps, carpetas y juegos, busca en la web y maneja el volumen.', 'Guarda notas, tareas y tu diario en Obsidian.', 'Habla con voces locales (Piper, Kokoro) o en la nube (ElevenLabs).', 'Te manda un resumen del día por Telegram a las 20:00.', 'Tiene un modo privado en el que nada sale de tu PC.', 'Se configura con /setup, sin tocar código.'],
@@ -345,6 +369,35 @@
   };
   const dlg = document.getElementById('info');
   const box = dlg.querySelector('.in');
+
+  /* Última versión y descargas, leídas de GitHub (se guardan una hora) */
+  const REL = {};
+  const rtf = new Intl.RelativeTimeFormat('es', { numeric: 'auto' });
+  const ago = (iso) => { const s = (new Date(iso) - Date.now()) / 1000; for (const [k, v] of [['year', 31536e3], ['month', 2592e3], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) if (Math.abs(s) >= v) return rtf.format(Math.round(s / v), k); return 'recién'; };
+  const num = new Intl.NumberFormat('es-AR');
+  const loadRel = (repo) => REL[repo] || (REL[repo] = (async () => {
+    const KEY = 'gh:rel:' + repo;
+    try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < 3600e3) return c.v; } catch (e) { /* sin caché */ }
+    const r = await fetch(`https://api.github.com/repos/pollnull/${repo}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    const all = (await r.json()).filter((x) => !x.draft);
+    const latest = all.find((x) => !x.prerelease) || all[0];
+    const v = latest ? { tag: latest.tag_name, date: latest.published_at, dl: all.reduce((n, x) => n + (x.assets || []).reduce((m, a) => m + (a.download_count || 0), 0), 0) } : null;
+    try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), v })); } catch (e) { /* sin caché */ }
+    return v;
+  })());
+  const paintLive = (repo) => {
+    const el = dlg.querySelector(`.live[data-repo="${repo}"]`); if (!el) return;
+    el.textContent = 'Buscando la última versión…';
+    loadRel(repo).then((v) => {
+      if (!v) { el.remove(); return; }
+      const dl = v.dl ? ` ${num.format(v.dl)} ${v.dl === 1 ? 'descarga' : 'descargas'} en total.` : '';
+      el.textContent = `Versión ${v.tag}, publicada ${ago(v.date)}.${dl}`;
+      el.classList.add('ok');
+    }).catch(() => el.remove());
+  };
+  setTimeout(() => Object.values(INFO).forEach((d) => loadRel(d.repo).catch(() => {})), 3500);
+
   const esc = (s) => s.replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
   const ext = (u) => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
   let opener = null;
@@ -357,6 +410,7 @@
        <h2 id="info-title">${esc(d.name)}</h2>
        <p class="what">${esc(d.what)}</p>
        <p class="where">${esc(d.where)}</p>
+       <p class="live" data-repo="${d.repo}"></p>
        <ul>${d.items.map((t, i) => `<li style="animation-delay:${0.1 + i * 0.05}s">${esc(t)}</li>`).join('')}</ul>
        <p class="note">${esc(d.note)}</p>
        <div class="acts">
@@ -365,6 +419,7 @@
          <a class="sec" href="${d.code}" target="_blank" rel="noopener">Ver el código</a>
        </div>`;
     dlg.showModal();
+    paintLive(d.repo);
   };
   const close = () => {
     if (!dlg.open) return;
@@ -376,11 +431,14 @@
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   dlg.querySelector('.close').addEventListener('click', close);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  const NOTES = { opensesame: 523.25, micutre: 392.0, nodeassistant: 659.25 };
+  document.querySelectorAll('.tools a[data-tool]').forEach((a) => a.addEventListener('pointerenter', () => window.PollSound && PollSound.note(NOTES[a.dataset.tool])));
   document.querySelectorAll('.tools a[data-tool]').forEach((a) => a.addEventListener('click', (e) => {
     if (typeof dlg.showModal !== 'function') return;   // sin soporte: el enlace funciona normal
     e.preventDefault(); open(a.dataset.tool, a);
   }));
 })();
 </script>
+<script src="extras.js" defer></script>
 </body>
 </html>
