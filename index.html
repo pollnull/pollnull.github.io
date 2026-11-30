@@ -20,7 +20,9 @@
 
   h1 { margin: 0; text-align: center; font: 600 clamp(2.6rem, 9vw, 6rem)/1 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: -.035em; }
 
-  .creation { display: block; width: 100%; height: auto; margin: clamp(12px, 3vw, 28px) 0 clamp(40px, 7vw, 72px); overflow: visible; }
+  .creation { display: block; width: 100vw; max-width: none; height: auto; margin: clamp(8px, 2vw, 20px) 0 clamp(20px, 3vw, 40px) calc(50% - 50vw); overflow: visible;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  @media (max-width: 600px) { .creation { width: 140vw; margin-left: calc(50% - 70vw); } }
   .ascii text { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-weight: 500; fill: url(#sheen); white-space: pre; }
   .spark { transform-box: fill-box; transform-origin: center; animation: spark 2.4s ease-in-out infinite; }
   @keyframes spark { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
@@ -130,12 +132,12 @@
 <main>
   <h1>Poll’s Tools</h1>
 
-  <svg class="creation" viewBox="200 176 340 84" role="img" aria-label="Las manos de La creación de Adán de Miguel Ángel a punto de tocarse: la de Adán ilustrada en blanco y negro y la de Dios hecha con caracteres ASCII">
+  <svg class="creation" viewBox="239 168 301 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Las manos de La creación de Adán de Miguel Ángel a punto de tocarse: la de Adán ilustrada en blanco y negro y la de Dios hecha con caracteres ASCII">
     <defs>
       <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="392" y1="0" x2="540" y2="0">
         <stop offset="0" stop-color="#ffffff"/>
         <stop offset=".55" stop-color="#e6e6e6"/>
-        <stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity=".45"/>
       </linearGradient>
       <radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="560" y1="0" x2="1140" y2="0">
