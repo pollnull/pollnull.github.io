@@ -4,126 +4,142 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poll’s Tools</title>
-<meta name="description" content="OpenSesame, Micutre y NodeAssistant: herramientas gratuitas y de código abierto de PollNull.">
+<meta name="description" content="Tres herramientas gratuitas y de código abierto: OpenSesame, Micutre y NodeAssistant.">
 <meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pollnull.github.io/">
+<meta property="og:title" content="Poll’s Tools">
+<meta property="og:description" content="Tres herramientas gratuitas y de código abierto: OpenSesame, Micutre y NodeAssistant.">
+<meta property="og:image" content="https://pollnull.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.35' stop-color='%23fff' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.png">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-  @font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(ibm-plex-sans-latin-600-normal.woff2) format("woff2"); }
-  @font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url(eb-garamond-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url(eb-garamond-latin-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 500; font-style: normal; font-display: swap; src: url(eb-garamond-latin-500-normal.woff2) format("woff2"); }
   @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url(ibm-plex-mono-latin-500-normal.woff2) format("woff2"); }
 
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --black: #000;
+    --bone: #ebe5d8;      /* blanco cálido, como el revoque del fresco */
+    --ash: #8d887f;
+    --lapis: #8ea3cc;     /* cielo */
+    --sinopia: #cf8b78;   /* manto */
+    --verde: #9bb79a;     /* paño verde */
+    --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #000; color: #f2f2f2; overflow-x: clip; }
-  body { font: 400 16px/1.5 "IBM Plex Sans", system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
-  main { flex: 1; display: flex; flex-direction: column; justify-content: center; width: min(1100px, 100% - 32px); margin: 0 auto; padding: clamp(36px, 7vw, 80px) 0 48px; }
+  html, body { margin: 0; background: var(--black); color: var(--bone); overflow-x: clip; }
+  body { font: 400 19px/1.55 var(--serif); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  ::selection { background: var(--bone); color: #000; }
+  a { color: inherit; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; width: min(1040px, 100% - 40px); margin: 0 auto; padding: clamp(24px, 3.2vw, 44px) 0 clamp(28px, 4vw, 48px); }
 
-  h1 { margin: 0; text-align: center; font: 600 clamp(2.6rem, 9vw, 6rem)/1 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: -.035em; }
+  h1 { margin: 0; text-align: center; font: 400 clamp(3.2rem, 10.5vw, 7rem)/.92 var(--serif); letter-spacing: -.015em; }
+  .sub { margin: clamp(12px, 1.6vw, 18px) 0 0; text-align: center; font-style: italic; color: var(--ash); font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
 
-  .creation { display: block; width: 100vw; max-width: none; height: auto; margin: clamp(8px, 2vw, 20px) 0 clamp(20px, 3vw, 40px) calc(50% - 50vw); overflow: visible;
+  .creation { display: block; width: 100vw; max-width: none; height: auto; margin: clamp(4px, 1vw, 12px) 0 clamp(14px, 2vw, 28px) calc(50% - 50vw); overflow: visible;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
   @media (max-width: 600px) { .creation { width: 140vw; margin-left: calc(50% - 70vw); } }
   .ascii text { font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; font-weight: 500; fill: url(#sheen); white-space: pre; }
-  .spark { transform-box: fill-box; transform-origin: center; animation: spark 2.4s ease-in-out infinite; }
-  @keyframes spark { 0%, 100% { opacity: .25; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
+  .spark { transform-box: fill-box; transform-origin: center; animation: spark 2.8s ease-in-out infinite; }
+  @keyframes spark { 0%, 100% { opacity: .3; transform: scale(.7); } 50% { opacity: .95; transform: scale(1.1); } }
 
-  .tools { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2.5vw, 28px); width: 100%; max-width: 820px; }
+  /* Paneles, como los recuadros pintados del techo */
+  .tools { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2.2vw, 26px); width: 100%; max-width: 640px; }
   .tools a {
-    position: relative; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2.2vw, 20px);
-    background:
-      radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 26%, transparent), transparent 70%),
-      linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, #121212), #0d0d0d);
-    border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c) 30%, transparent), 0 10px 30px -18px color-mix(in srgb, var(--c) 60%, transparent);
-    color: var(--c); text-decoration: none; border-radius: clamp(14px, 2.4vw, 22px);
-    font-weight: 500; font-size: clamp(.9rem, 2.2vw, 1.3rem); letter-spacing: .005em; text-align: center; padding: 8px;
-    transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s ease, border-color .45s ease;
+    aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.8vw, 18px);
+    text-decoration: none; color: var(--c); background: #050505; border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);
+    box-shadow: inset 0 0 0 clamp(4px, .7vw, 7px) #050505, inset 0 0 0 calc(clamp(4px, .7vw, 7px) + 1px) color-mix(in srgb, var(--c) 20%, transparent);
+    font: 400 clamp(1.02rem, 2.5vw, 1.55rem)/1.1 var(--serif); text-align: center; padding: 10px;
+    transition: background-color .6s ease, border-color .6s ease, box-shadow .6s ease;
   }
-  .tools a:hover {
-    transform: translateY(-5px);
-    border-color: color-mix(in srgb, var(--c) 55%, transparent);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c) 45%, transparent), 0 22px 44px -20px color-mix(in srgb, var(--c) 75%, transparent);
-  }
-  .tools a:active { transform: translateY(-2px) scale(.985); transition-duration: .15s; }
-  .tools a:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; }
-  .emoji { font-size: clamp(2rem, 7vw, 4rem); line-height: 1; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); transition: transform .6s cubic-bezier(.22,1,.36,1); }
-  .tools a:hover .emoji { transform: translateY(-3px) scale(1.06); }
+  .tools a:hover { background: color-mix(in srgb, var(--c) 7%, #050505); border-color: color-mix(in srgb, var(--c) 80%, transparent);
+    box-shadow: inset 0 0 0 clamp(4px, .7vw, 7px) color-mix(in srgb, var(--c) 7%, #050505), inset 0 0 0 calc(clamp(4px, .7vw, 7px) + 1px) color-mix(in srgb, var(--c) 45%, transparent); }
+  .tools a:active { background: color-mix(in srgb, var(--c) 12%, #050505); transition-duration: .1s; }
+  .tools a:focus-visible { outline: 1px solid var(--c); outline-offset: 5px; }
+  .emoji { font-size: clamp(1.9rem, 6.4vw, 3.6rem); line-height: 1; transition: transform .7s cubic-bezier(.22,1,.36,1); }
+  .tools a:hover .emoji { transform: scale(1.06); }
 
-  footer { text-align: center; padding: 24px 16px 32px; font-size: .9rem; color: #8c8c8c; }
-  footer a { color: inherit; }
-  footer a:hover { color: #fff; }
+  footer { width: min(1040px, 100% - 40px); margin: 0 auto; padding: 22px 0 30px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; border-top: 1px solid #1c1c1c; color: var(--ash); font-size: .95rem; }
+  footer p { margin: 0; max-width: 60ch; }
+  footer cite { font-style: italic; }
+  footer a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  footer a:hover { color: var(--bone); }
 
-  @media (max-width: 520px) {
-    .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  }
-
-  /* ---- Entrada ---- */
-  .js h1, .js .hint, .js .tools li { opacity: 0; }
-  .js .adam, .js .god { opacity: 0; }
+  /* Entrada */
+  .js h1, .js .sub, .js .tools li, .js footer, .js .adam, .js .god { opacity: 0; }
   .js .spark { opacity: 0; animation: none; }
-  .play h1 { animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
-  .play .adam { animation: fromLeft 1.9s cubic-bezier(.16,1,.3,1) .25s both; }
-  .play .god { animation: fromRight 1.9s cubic-bezier(.16,1,.3,1) .25s both; }
-  .play .spark { animation: ignite .7s ease-out 2s both, spark 2.4s ease-in-out 2.7s infinite; }
-  .play .hint { animation: rise .8s cubic-bezier(.22,1,.36,1) 2.5s both; }
-  .play .tools li { animation: rise .9s cubic-bezier(.22,1,.36,1) both; }
-  .play .tools li:nth-child(1) { animation-delay: 2.2s; }
-  .play .tools li:nth-child(2) { animation-delay: 2.32s; }
-  .play .tools li:nth-child(3) { animation-delay: 2.44s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .play h1 { animation: rise 1.1s cubic-bezier(.22,1,.36,1) both; }
+  .play .sub { animation: rise 1.1s cubic-bezier(.22,1,.36,1) .15s both; }
+  .play .adam { animation: fromLeft 2s cubic-bezier(.16,1,.3,1) .3s both; }
+  .play .god { animation: fromRight 2s cubic-bezier(.16,1,.3,1) .3s both; }
+  .play .spark { animation: ignite .8s ease-out 2.1s both, spark 2.8s ease-in-out 2.9s infinite; }
+  .play .tools li { animation: rise 1s cubic-bezier(.22,1,.36,1) both; }
+  .play .tools li:nth-child(1) { animation-delay: 2.35s; }
+  .play .tools li:nth-child(2) { animation-delay: 2.47s; }
+  .play .tools li:nth-child(3) { animation-delay: 2.59s; }
+  .play footer { animation: fade 1.2s ease 2.9s both; }
+  .done h1, .done .sub, .done .tools li, .done footer, .done .adam, .done .god { opacity: 1; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes fromLeft { from { opacity: 0; transform: translateX(-46px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
   @keyframes fromRight { from { opacity: 0; transform: translateX(46px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
-  @keyframes ignite { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(3.2); } 100% { opacity: .6; transform: scale(.9); } }
-  .flash { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--fx, 50%) var(--fy, 30%), rgba(255,255,255,.16), transparent 40%); opacity: 0; }
-  .play .flash { animation: flash 1.2s ease-out 2s both; }
+  @keyframes ignite { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(3); } 100% { opacity: .6; transform: scale(.9); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .flash { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--fx, 50%) var(--fy, 30%), rgba(255,250,240,.12), transparent 38%); opacity: 0; }
+  .play .flash { animation: flash 1.4s ease-out 2.1s both; }
   @keyframes flash { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
 
-  .done h1, .done .hint, .done .tools li, .done .adam, .done .god { opacity: 1; }
-  .hint { text-align: center; color: #7d7d7d; font-size: .92rem; margin: 0 0 18px; }
-
-  /* ---- Ficha ---- */
+  /* Ficha */
   dialog.info {
-    --c: #fff; width: min(520px, 100% - 32px); max-height: min(86vh, 720px); padding: 0; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-    border-radius: 22px; color: #eaeaea; overflow: auto;
-    background: radial-gradient(130% 70% at 50% 0%, color-mix(in srgb, var(--c) 20%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--c) 8%, #131313), #0c0c0c);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c) 35%, transparent), 0 40px 80px -30px rgba(0,0,0,.9);
+    --c: var(--bone); width: min(500px, 100% - 32px); max-height: min(88vh, 720px); padding: 0; overflow: auto;
+    background: #060606; color: var(--bone); border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    box-shadow: inset 0 0 0 7px #060606, inset 0 0 0 8px color-mix(in srgb, var(--c) 18%, transparent), 0 40px 90px -30px #000;
   }
-  dialog.info::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  dialog.info[open] { animation: pop .5s cubic-bezier(.22,1,.36,1); }
-  dialog.info[open]::backdrop { animation: fade .4s ease; }
-  dialog.info.closing { animation: unpop .25s ease-in forwards; }
-  dialog.info.closing::backdrop { animation: fade .25s ease reverse forwards; }
-  @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
-  @keyframes unpop { to { opacity: 0; transform: translateY(16px) scale(.97); } }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  .info .in { padding: 30px 28px 28px; }
-  .info .close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); color: #ddd; font-size: 20px; line-height: 1; cursor: pointer; transition: background .2s, transform .3s cubic-bezier(.22,1,.36,1); }
-  .info .close:hover { background: rgba(255,255,255,.1); transform: rotate(90deg); }
-  .info .big { font-size: 3.4rem; line-height: 1; display: inline-block; animation: bob 4s ease-in-out infinite; }
-  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(-3deg); } }
-  .info h2 { margin: 14px 0 4px; font: 600 1.9rem/1.1 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: -.02em; color: var(--c); }
-  .info .what { margin: 0 0 18px; font-size: 1.08rem; color: #f2f2f2; }
-  .info .chip { display: inline-block; margin: 0 0 18px; padding: 5px 12px; border-radius: 999px; font-size: .85rem; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
-  .info ul { list-style: none; margin: 0 0 22px; padding: 0; }
-  .info li { position: relative; padding: 7px 0 7px 24px; color: #bdbdbd; border-top: 1px solid rgba(255,255,255,.06); opacity: 0; animation: rise .5s cubic-bezier(.22,1,.36,1) forwards; }
-  .info li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-  .info .note { font-size: .88rem; color: #8a8a8a; margin: 0 0 22px; }
+  dialog.info::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+  dialog.info[open] { animation: pop .55s cubic-bezier(.22,1,.36,1); }
+  dialog.info[open]::backdrop { animation: fade .45s ease; }
+  dialog.info.closing { animation: unpop .26s ease-in forwards; }
+  dialog.info.closing::backdrop { animation: fade .26s ease reverse forwards; }
+  @keyframes pop { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes unpop { to { opacity: 0; transform: translateY(12px); } }
+  .info .in { padding: 34px 34px 32px; }
+  .info .close { position: absolute; top: 16px; right: 18px; width: 40px; height: 40px; border: 0; background: none; color: var(--ash); font: 400 30px/1 var(--serif); cursor: pointer; transition: color .3s; }
+  .info .close:hover { color: var(--bone); }
+  .info .close:focus-visible { outline: 1px solid var(--c); }
+  .info .big { font-size: 2.5rem; line-height: 1; }
+  .info h2 { margin: 14px 0 6px; font: 400 2.3rem/1.05 var(--serif); color: var(--c); }
+  .info .what { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.4; }
+  .info .where { margin: 0 0 20px; font-style: italic; color: var(--ash); }
+  .info ul { list-style: none; margin: 0 0 22px; padding: 0; border-bottom: 1px solid #1e1e1e; }
+  .info li { padding: 9px 0; border-top: 1px solid #1e1e1e; color: #cfc9bc; font-size: 1.02rem; line-height: 1.4; opacity: 0; animation: rise .5s cubic-bezier(.22,1,.36,1) forwards; }
+  .info .note { font-size: .93rem; color: var(--ash); margin: 0 0 24px; }
   .info .acts { display: flex; flex-wrap: wrap; gap: 10px; }
-  .info .acts a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; }
-  .info .acts .pri { background: var(--c); color: #141414; }
-  .info .acts .pri:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px var(--c); }
-  .info .acts .sec { color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
-  .info .acts .sec:hover { transform: translateY(-2px); }
+  .info .acts a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 2px; font: 500 1.05rem/1 var(--serif); text-decoration: none; transition: background-color .3s, color .3s, border-color .3s; }
+  .info .acts .pri { background: var(--c); color: #0a0a0a; border: 1px solid var(--c); }
+  .info .acts .pri:hover { background: color-mix(in srgb, var(--c) 82%, #fff); }
+  .info .acts .sec { color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+  .info .acts .sec:hover { border-color: var(--c); }
+  .info .acts a:focus-visible { outline: 1px solid var(--bone); outline-offset: 3px; }
   @media (max-width: 560px) {
-    dialog.info { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 88vh; }
+    body { font-size: 18px; }
+    .info .in { padding: 30px 24px 28px; }
+    dialog.info { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 88vh; border-bottom: 0; }
     @keyframes pop { from { transform: translateY(100%); } to { transform: none; } }
     @keyframes unpop { to { transform: translateY(100%); } }
+    footer { flex-direction: column; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .js h1, .js .hint, .js .tools li, .js .adam, .js .god, .js .spark { opacity: 1 !important; animation: none !important; }
-    dialog.info, dialog.info::backdrop, .info li, .info .big, .flash { animation: none !important; opacity: 1; }
+    .js h1, .js .sub, .js .tools li, .js footer, .js .adam, .js .god, .js .spark { opacity: 1 !important; animation: none !important; }
+    dialog.info, dialog.info::backdrop, .info li { animation: none !important; opacity: 1; }
     .flash { display: none; }
-    .spark, .sweep { animation: none !important; }
     .tools a, .emoji { transition: none; }
   }
 </style>
@@ -131,12 +147,13 @@
 <body>
 <main>
   <h1>Poll’s Tools</h1>
+  <p class="sub">Herramientas que programé porque las necesitaba.</p>
 
-  <svg class="creation" viewBox="239 168 301 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Las manos de La creación de Adán de Miguel Ángel a punto de tocarse: la de Adán ilustrada en blanco y negro y la de Dios hecha con caracteres ASCII">
+  <svg class="creation" focusable="false" viewBox="239 168 301 96" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Las manos de La creación de Adán de Miguel Ángel a punto de tocarse: la de Adán ilustrada en blanco y negro y la de Dios hecha con caracteres ASCII">
     <defs>
       <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="392" y1="0" x2="540" y2="0">
-        <stop offset="0" stop-color="#ffffff"/>
-        <stop offset=".55" stop-color="#e6e6e6"/>
+        <stop offset="0" stop-color="#fbf6ea"/>
+        <stop offset=".55" stop-color="#e3ddd0"/>
         <stop offset="1" stop-color="#ffffff" stop-opacity=".45"/>
       </linearGradient>
       <radialGradient id="glow"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
@@ -151,46 +168,60 @@
     <circle class="spark" cx="389.5" cy="211" r="4" fill="url(#glow)"/>
   </svg>
 
-  <p class="hint">Tocá una caja para ver de qué se trata.</p>
   <ul class="tools">
-    <li><a data-tool="opensesame" href="opensesame.html" style="--c:#bfb3ec" aria-label="OpenSesame: bóveda de archivos con contraseña"><span>OpenSesame</span><span class="emoji" aria-hidden="true">🔒</span></a></li>
-    <li><a data-tool="micutre" href="https://github.com/pollnull/Micutre/releases/latest" style="--c:#ecbea6" aria-label="Micutre: el celular como micrófono Bluetooth (descarga para Android)"><span>Micutre</span><span class="emoji" aria-hidden="true">🎤</span></a></li>
-    <li><a data-tool="nodeassistant" href="https://github.com/pollnull/NodeAssistant/releases/latest" style="--c:#a9d9c2" aria-label="NodeAssistant: asistente de voz para Windows (descarga)"><span>NodeAssistant</span><span class="emoji" aria-hidden="true">🤖</span></a></li>
+    <li><a data-tool="opensesame" href="opensesame.html" style="--c: var(--lapis)"><span>OpenSesame</span><span class="emoji" aria-hidden="true">🔒</span></a></li>
+    <li><a data-tool="micutre" href="https://github.com/pollnull/Micutre/releases/latest" style="--c: var(--sinopia)"><span>Micutre</span><span class="emoji" aria-hidden="true">🎤</span></a></li>
+    <li><a data-tool="nodeassistant" href="https://github.com/pollnull/NodeAssistant/releases/latest" style="--c: var(--verde)"><span>NodeAssistant</span><span class="emoji" aria-hidden="true">🤖</span></a></li>
   </ul>
 </main>
+
+<footer>
+  <p>Las manos vienen de <cite>La creación de Adán</cite>, de Miguel Ángel (c. 1512, Capilla Sixtina): la de Adán en grabado y la de Dios en ASCII.</p>
+  <p><a href="https://github.com/pollnull">github.com/pollnull</a></p>
+</footer>
+
 <div class="flash" aria-hidden="true"></div>
 <dialog class="info" id="info" aria-labelledby="info-title">
   <button class="close" type="button" aria-label="Cerrar">×</button>
   <div class="in"></div>
 </dialog>
-<footer><a href="https://github.com/pollnull">github.com/pollnull</a></footer>
+
 <script>
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  root.classList.add('js');
 
-  /* Entrada orquestada */
+  /* Entrada */
   const spark = document.querySelector('.spark');
   const place = () => { const r = spark.getBoundingClientRect(); root.style.setProperty('--fx', (r.left + r.width / 2) + 'px'); root.style.setProperty('--fy', (r.top + r.height / 2) + 'px'); };
   requestAnimationFrame(() => { place(); root.classList.add('play'); });
-  setTimeout(() => root.classList.add('done'), 4500);   // red de seguridad
+  setTimeout(() => root.classList.add('done'), 4800);
   addEventListener('resize', place);
 
-  /* La mano ASCII se decodifica desde la punta del dedo hacia el brazo */
+  /* La mano ASCII se arma desde la punta del dedo hacia el brazo */
   const ramp = ' .:-=+*#%@';
   const noise = '@#%*+=-:;!?/<>[]{}01';
   const rows = [...document.querySelectorAll('.ascii text')].map((el) => ({ el, base: el.textContent, x: parseFloat(el.getAttribute('x')) }));
   const minX = Math.min(...rows.map((r) => r.x));
+  const shimmer = () => setInterval(() => {
+    for (const r of rows) {
+      let out = '';
+      for (const ch of r.base) {
+        const i = ramp.indexOf(ch);
+        out += i > 0 && Math.random() < 0.025 ? ramp[Math.max(1, Math.min(9, i + (Math.random() < .5 ? -2 : 2)))] : ch;
+      }
+      r.el.textContent = out;
+    }
+  }, 160);
   if (!reduce) {
-    const t0 = performance.now() + 250, dur = 1900;
+    const t0 = performance.now() + 300, dur = 1900;
     const decode = (now) => {
       const p = Math.max(0, (now - t0) / dur);
       for (const r of rows) {
         let out = '';
         for (let i = 0; i < r.base.length; i++) {
           const ch = r.base[i];
-          const pos = ((r.x - minX) / 150) + i / 140;             // 0 en la punta del dedo
+          const pos = ((r.x - minX) / 150) + i / 140;
           out += ch === ' ' || p > pos * 0.85 + 0.15 ? ch : noise[(Math.random() * noise.length) | 0];
         }
         r.el.textContent = out;
@@ -199,45 +230,32 @@
     };
     requestAnimationFrame(decode);
   }
-  /* Titileo suave una vez armada */
-  function shimmer() {
-    setInterval(() => {
-      for (const r of rows) {
-        let out = '';
-        for (const ch of r.base) {
-          const i = ramp.indexOf(ch);
-          out += i > 0 && Math.random() < 0.03 ? ramp[Math.max(1, Math.min(9, i + (Math.random() < .5 ? -2 : 2)))] : ch;
-        }
-        r.el.textContent = out;
-      }
-    }, 140);
-  }
 
   /* Fichas */
   const GH = 'https://github.com/pollnull/';
   const INFO = {
     opensesame: {
-      emoji: '🔒', name: 'OpenSesame', c: '#bfb3ec',
+      emoji: '🔒', name: 'OpenSesame',
       what: 'Una bóveda para tus archivos, protegida con contraseña.',
-      chip: 'Navegador · Android · Windows · Linux',
-      items: ['Elegís un archivo y una contraseña, y queda encriptado en la bóveda', 'Encriptación AES-256-GCM con Argon2id', 'Podés ocultar el nombre del archivo', 'Ves fotos, videos y audio sin dejar copias en el disco', 'Exportás a .sesame y lo abrís en otro dispositivo', 'Sin cuentas ni internet: todo pasa en tu dispositivo'],
-      note: 'Proyecto de aprendizaje sin auditoría independiente: no lo uses como única protección de datos importantes.',
-      pri: ['Probar en el navegador', 'opensesame.html'], sec: ['Descargar apps', GH + 'OpenSesame/releases/latest'], code: GH + 'OpenSesame'
+      where: 'Funciona en el navegador, Android, Windows y Linux.',
+      items: ['Elegís un archivo y una contraseña, y queda encriptado en la bóveda.', 'Usa AES-256-GCM, con la clave derivada por Argon2id.', 'Puede ocultar el nombre del archivo.', 'Muestra fotos, videos y audio sin dejar copias en el disco.', 'Exporta a .sesame para abrirlo en otro dispositivo.', 'No pide cuentas ni internet: todo pasa en tu dispositivo.'],
+      note: 'Es un proyecto de aprendizaje y su cifrado no fue auditado. No lo uses como única protección de datos importantes.',
+      pri: ['Probar en el navegador', 'opensesame.html'], sec: ['Descargar las apps', GH + 'OpenSesame/releases/latest'], code: GH + 'OpenSesame'
     },
     micutre: {
-      emoji: '🎤', name: 'Micutre', c: '#ecbea6',
-      what: 'Tu celular Android como micrófono para un parlante Bluetooth.',
-      chip: 'Android',
-      items: ['Hablás al celular y se escucha al instante en el parlante', 'Efectos de voz: más aguda, más grave, eco y robot', 'Presets de efectos propios en formato JSON', 'Soundboard con tus audios: MP3, WAV, M4A, OGG, Opus y FLAC', 'En español, inglés y chino simplificado'],
-      note: 'El Bluetooth agrega algo de retraso, y la app no transmite con la pantalla apagada.',
+      emoji: '🎤', name: 'Micutre',
+      what: 'Tu celular como micrófono para un parlante Bluetooth.',
+      where: 'Funciona en Android.',
+      items: ['Hablás al celular y se escucha al instante en el parlante.', 'Tiene efectos de voz: más aguda, más grave, eco y robot.', 'Acepta presets de efectos propios en JSON.', 'Trae un soundboard para tus audios: MP3, WAV, M4A, OGG, Opus y FLAC.', 'Está en español, inglés y chino simplificado.'],
+      note: 'El Bluetooth suma algo de retraso, y por ahora no transmite con la pantalla apagada.',
       pri: ['Descargar el APK', GH + 'Micutre/releases/latest'], code: GH + 'Micutre'
     },
     nodeassistant: {
-      emoji: '🤖', name: 'NodeAssistant', c: '#a9d9c2',
-      what: 'Un asistente de voz para Windows: apretás Ctrl + Alt + N, hablás y te contesta.',
-      chip: 'Windows',
-      items: ['Abre apps, carpetas y juegos, busca en la web y maneja el volumen', 'Guarda notas, tareas y tu diario en Obsidian', 'Voces locales (Piper, Kokoro) o en la nube (ElevenLabs)', 'Resumen del día por Telegram a las 20:00', 'Modo privado: nada sale de tu PC', 'Se configura con /setup, sin tocar código'],
-      note: 'El código lo escribió una IA (Claude) y no tuvo una revisión de seguridad profesional.',
+      emoji: '🤖', name: 'NodeAssistant',
+      what: 'Un asistente de voz: apretás Ctrl + Alt + N, le hablás y te contesta.',
+      where: 'Funciona en Windows.',
+      items: ['Abre apps, carpetas y juegos, busca en la web y maneja el volumen.', 'Guarda notas, tareas y tu diario en Obsidian.', 'Habla con voces locales (Piper, Kokoro) o en la nube (ElevenLabs).', 'Te manda un resumen del día por Telegram a las 20:00.', 'Tiene un modo privado en el que nada sale de tu PC.', 'Se configura con /setup, sin tocar código.'],
+      note: 'Todo su código lo escribió una IA (Claude) y no tuvo una revisión de seguridad profesional.',
       pri: ['Descargar el instalador', GH + 'NodeAssistant/releases/latest'], code: GH + 'NodeAssistant'
     }
   };
@@ -249,33 +267,33 @@
   const open = (key, from) => {
     const d = INFO[key];
     opener = from;
-    dlg.style.setProperty('--c', d.c);
+    dlg.style.setProperty('--c', getComputedStyle(from).getPropertyValue('--c'));
     box.innerHTML =
       `<span class="big" aria-hidden="true">${d.emoji}</span>
        <h2 id="info-title">${esc(d.name)}</h2>
        <p class="what">${esc(d.what)}</p>
-       <span class="chip">${esc(d.chip)}</span>
-       <ul>${d.items.map((t, i) => `<li style="animation-delay:${0.12 + i * 0.06}s">${esc(t)}</li>`).join('')}</ul>
+       <p class="where">${esc(d.where)}</p>
+       <ul>${d.items.map((t, i) => `<li style="animation-delay:${0.1 + i * 0.05}s">${esc(t)}</li>`).join('')}</ul>
        <p class="note">${esc(d.note)}</p>
        <div class="acts">
          <a class="pri" href="${d.pri[1]}"${ext(d.pri[1])}>${esc(d.pri[0])}</a>
          ${d.sec ? `<a class="sec" href="${d.sec[1]}"${ext(d.sec[1])}>${esc(d.sec[0])}</a>` : ''}
-         <a class="sec" href="${d.code}" target="_blank" rel="noopener">Ver código</a>
+         <a class="sec" href="${d.code}" target="_blank" rel="noopener">Ver el código</a>
        </div>`;
-    if (typeof dlg.showModal === 'function') dlg.showModal(); else location.href = d.pri[1];
+    dlg.showModal();
   };
   const close = () => {
     if (!dlg.open) return;
     if (reduce) { dlg.close(); return; }
     dlg.classList.add('closing');
-    setTimeout(() => { dlg.classList.remove('closing'); dlg.close(); }, 240);
+    setTimeout(() => { dlg.classList.remove('closing'); dlg.close(); }, 250);
   };
   dlg.addEventListener('close', () => { if (opener) opener.focus(); });
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   dlg.querySelector('.close').addEventListener('click', close);
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   document.querySelectorAll('.tools a[data-tool]').forEach((a) => a.addEventListener('click', (e) => {
-    if (typeof dlg.showModal !== 'function') return;
+    if (typeof dlg.showModal !== 'function') return;   // sin soporte: el enlace funciona normal
     e.preventDefault(); open(a.dataset.tool, a);
   }));
 })();
