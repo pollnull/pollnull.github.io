@@ -1,5 +1,5 @@
 /* Guarda el sitio en el dispositivo para que abra sin conexión. */
-const CACHE = 'pollstools-90f55910a0';
+const CACHE = 'pollstools-e27255f649';
 const ASSETS = [
   "./",
   "LICENSE-OpenSesame.txt",
@@ -7,6 +7,7 @@ const ASSETS = [
   "OFL.txt",
   "app.js",
   "argon2.js",
+  "ascii-dedo.js",
   "colors.js",
   "eb-garamond-latin-400-italic.woff2",
   "eb-garamond-latin-400-normal.woff2",
@@ -14,6 +15,8 @@ const ASSETS = [
   "extras.css",
   "extras.js",
   "favicon.ico",
+  "fichas.css",
+  "fichas.js",
   "i18n.js",
   "ibm-plex-mono-latin-500-normal.woff2",
   "ibm-plex-mono-latin-ext-500-normal.woff2",
@@ -27,11 +30,13 @@ const ASSETS = [
   "icon-512.png",
   "icon.png",
   "index.html",
+  "jacaranda.html",
   "manifest.webmanifest",
   "mas-proyectos.html",
   "og-mas.png",
   "og.png",
   "opensesame.html",
+  "proyectos-github.html",
   "sesame.js",
   "sobre-mi.html"
 ];
