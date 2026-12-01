@@ -1,14 +1,18 @@
 /* Guarda el sitio en el dispositivo para que abra sin conexión. */
-const CACHE = 'pollstools-e27255f649';
+const CACHE = 'pollstools-6aae6630d4';
 const ASSETS = [
   "./",
   "LICENSE-OpenSesame.txt",
+  "OFL-EBGaramond-cyrillic.txt",
   "OFL-EBGaramond.txt",
   "OFL.txt",
   "app.js",
   "argon2.js",
   "ascii-dedo.js",
   "colors.js",
+  "eb-garamond-cyrillic-400-italic.woff2",
+  "eb-garamond-cyrillic-400-normal.woff2",
+  "eb-garamond-cyrillic-500-normal.woff2",
   "eb-garamond-latin-400-italic.woff2",
   "eb-garamond-latin-400-normal.woff2",
   "eb-garamond-latin-500-normal.woff2",
@@ -31,6 +35,7 @@ const ASSETS = [
   "icon.png",
   "index.html",
   "jacaranda.html",
+  "lang.js",
   "manifest.webmanifest",
   "mas-proyectos.html",
   "og-mas.png",

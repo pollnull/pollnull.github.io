@@ -62,8 +62,9 @@
   btn.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt"></span>';
   const paint = () => {
     btn.setAttribute('aria-pressed', String(on));
-    btn.querySelector('.txt').textContent = on ? 'Sonido activado' : 'Activar sonido';
-    btn.setAttribute('aria-label', on ? 'Desactivar sonido' : 'Activar sonido');
+    const T = { en: ['Sound on', 'Turn on sound', 'Turn off sound'], pt: ['Som ativado', 'Ativar som', 'Desativar som'], zh: ['声音已开启', '开启声音', '关闭声音'], ru: ['Звук включён', 'Включить звук', 'Выключить звук'] }[(window.PollLang && PollLang.lang) || 'es'] || ['Sonido activado', 'Activar sonido', 'Desactivar sonido'];
+    btn.querySelector('.txt').textContent = on ? T[0] : T[1];
+    btn.setAttribute('aria-label', on ? T[2] : T[1]);
   };
   btn.addEventListener('click', () => {
     on = !on; store.set('sonido', on ? '1' : '0'); paint();
