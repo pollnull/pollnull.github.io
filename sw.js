@@ -1,5 +1,5 @@
 /* Guarda el sitio en el dispositivo para que abra sin conexión. */
-const CACHE = 'pollstools-150691ea48';
+const CACHE = 'pollstools-ea10d67c5c';
 const ASSETS = [
   "./",
   "LICENSE-OpenSesame.txt",
