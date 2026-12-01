@@ -1,7 +1,8 @@
 /* Guarda el sitio en el dispositivo para que abra sin conexión. */
-const CACHE = 'pollstools-0231d43241';
+const CACHE = 'pollstools-6e9ae15b29';
 const ASSETS = [
   "./",
+  "404.html",
   "LICENSE-OpenSesame.txt",
   "LICENSE-libs.txt",
   "OFL-EBGaramond-cyrillic.txt",
