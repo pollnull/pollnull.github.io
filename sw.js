@@ -1,8 +1,9 @@
 /* Guarda el sitio en el dispositivo para que abra sin conexión. */
-const CACHE = 'pollstools-ea10d67c5c';
+const CACHE = 'pollstools-0231d43241';
 const ASSETS = [
   "./",
   "LICENSE-OpenSesame.txt",
+  "LICENSE-libs.txt",
   "OFL-EBGaramond-cyrillic.txt",
   "OFL-EBGaramond.txt",
   "OFL.txt",
@@ -33,6 +34,8 @@ const ASSETS = [
   "icon-192.png",
   "icon-512.png",
   "icon.png",
+  "imishtools.html",
+  "imishtools.js",
   "index.html",
   "jacaranda.html",
   "lang.js",
@@ -41,6 +44,7 @@ const ASSETS = [
   "og.png",
   "opensesame.html",
   "proyectos-github.html",
+  "qrcode.js",
   "sesame.js",
   "sobre-mi.html"
 ];
