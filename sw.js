@@ -1,5 +1,5 @@
 /* Guarda el sitio en el dispositivo para que abra sin conexión. */
-const CACHE = 'pollstools-6e9ae15b29';
+const CACHE = 'pollstools-e2998e55e0';
 const ASSETS = [
   "./",
   "404.html",

@@ -41,7 +41,8 @@
     --serif: "EB Garamond", "EB Garamond Cyr", Garamond, "Times New Roman", "Noto Serif SC", "Songti SC", "SimSun", serif;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--black); color: var(--bone); overflow-x: clip; }
+  html, body { margin: 0; color: var(--bone); overflow-x: clip; }
+  html { background: var(--black); }
   body { font: 400 19px/1.55 var(--serif); min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; font-kerning: normal; font-variant-ligatures: common-ligatures; }
   ::selection { background: var(--bone); color: #000; }
   a { color: inherit; }
@@ -198,6 +199,18 @@
   .js .gh { opacity: 0; }
   .play .gh { animation: rise 1s cubic-bezier(.22,1,.36,1) 2.7s both; }
   .done .gh { opacity: 1; }
+  /* Letras que caen desde arriba, en los colores de las tres puertas */
+  .fallers { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .fallers i { position: absolute; top: -30px; left: var(--x); font: 500 calc(19px * var(--s)) "IBM Plex Mono", ui-monospace, monospace; font-style: normal; color: var(--c);
+    opacity: 0; will-change: transform, opacity; animation: drop var(--d) linear var(--w) infinite; text-shadow: 0 0 8px color-mix(in srgb, var(--c) 45%, transparent); }
+  @keyframes drop {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    8% { opacity: var(--o); }
+    35% { transform: translate3d(var(--dx), 38vh, 0) rotate(130deg); }
+    70% { transform: translate3d(calc(var(--dx) * -.5), 76vh, 0) rotate(250deg); }
+    92% { opacity: var(--o); }
+    100% { transform: translate3d(calc(var(--dx) * .3), 108vh, 0) rotate(360deg); opacity: 0; }
+  }
   /* Entrada */
   .js h1, .js .sub, .js footer, .js .adam, .js .god { opacity: 0; }
   .js .spark { opacity: 0; animation: none; }
@@ -287,6 +300,26 @@
   const spark = document.querySelector('.spark');
   const place = () => { const r = spark.getBoundingClientRect(); root.style.setProperty('--fx', (r.left + r.width / 2) + 'px'); root.style.setProperty('--fy', (r.top + r.height / 2) + 'px'); };
   requestAnimationFrame(() => { place(); root.classList.add('play'); });
+
+  /* Letras que caen: pocas, lentas y solo con transform/opacity para no trabar el scroll */
+  if (!reduce) {
+    const box = document.createElement('div'); box.className = 'fallers'; box.setAttribute('aria-hidden', 'true');
+    const chars = '@#%&*~POLNU1234567890', cols = ['#a98ae0', '#d27a52', '#8ea3cc', '#ebe5d8'];
+    const n = matchMedia('(max-width: 640px)').matches ? 11 : 20;
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const r = (a, b) => a + Math.random() * (b - a);
+      html += `<i style="--x:${r(0, 100).toFixed(1)}%;--d:${r(13, 24).toFixed(1)}s;--w:${(2.6 + r(0, 14)).toFixed(1)}s;--s:${r(.7, 1.5).toFixed(2)};--dx:${r(-60, 60).toFixed(0)}px;--o:${r(.35, .75).toFixed(2)};--c:${cols[(Math.random() * cols.length) | 0]}">${chars[(Math.random() * chars.length) | 0]}</i>`;
+    }
+    box.innerHTML = html;
+    document.body.prepend(box);
+    // Mientras caen, cada letra cambia sola cada tanto (y a veces aparece una de P O L N U)
+    const drops = [...box.children];
+    setInterval(() => {
+      if (document.hidden) return;
+      for (let k = 0; k < 4; k++) drops[(Math.random() * drops.length) | 0].textContent = chars[(Math.random() * chars.length) | 0];
+    }, 260);
+  }
   setTimeout(() => window.PollSound && PollSound.chord(), reduce ? 0 : 2150);
   setTimeout(() => root.classList.add('done'), 5000);
   addEventListener('resize', place);
