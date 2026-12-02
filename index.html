@@ -304,7 +304,7 @@
   /* Letras que caen: pocas, lentas y solo con transform/opacity para no trabar el scroll */
   if (!reduce) {
     const box = document.createElement('div'); box.className = 'fallers'; box.setAttribute('aria-hidden', 'true');
-    const chars = '@#%&*~POLNU1234567890', cols = ['#a98ae0', '#d27a52', '#8ea3cc', '#ebe5d8'];
+    const chars = '@#%&*~POLNU12345', cols = ['#a98ae0', '#d27a52', '#8ea3cc', '#ebe5d8'];
     const n = matchMedia('(max-width: 640px)').matches ? 11 : 20;
     let html = '';
     for (let i = 0; i < n; i++) {
